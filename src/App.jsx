@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { ProfileProvider } from './data/ProfileContext'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
+import ChatWidget from './components/ChatWidget'
 import HomePage from './pages/HomePage'
 import IntakePage from './pages/IntakePage'
 import AnalyzingPage from './pages/AnalyzingPage'
@@ -38,6 +39,7 @@ export default function App() {
           </Routes>
         </main>
         <Footer />
+        <ChatWidget />
       </BrowserRouter>
     </ProfileProvider>
   )

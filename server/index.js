@@ -9,6 +9,7 @@ try { process.loadEnvFile(new URL('../.env', import.meta.url)) } catch { /* no .
 const { tryOn } = await import('./tryon.js')
 const { sendReportEmail, mailConfigured } = await import('./mail.js')
 const { leadsConfigured } = await import('./leads.js')
+const { chatReply, cleanMessages, chatConfigured } = await import('./chat.js')
 const { analyzePhotos, generateOutfits, hasCredentials, MODEL, AiError, checkPage } = await import('./ai.js')
 
 const app = express()
@@ -16,7 +17,7 @@ app.use(cors())
 app.use(express.json({ limit: '40mb' }))
 
 app.get('/api/health', (_req, res) => {
-  res.json({ status: 'ok', aiConfigured: hasCredentials(), model: MODEL(), emailConfigured: mailConfigured(), leadsSaved: leadsConfigured() })
+  res.json({ status: 'ok', aiConfigured: hasCredentials(), model: MODEL(), emailConfigured: mailConfigured(), leadsSaved: leadsConfigured(), chatConfigured: chatConfigured() })
 })
 
 const needKey = (res) =>
@@ -61,6 +62,18 @@ function limited(key, max, windowMs) {
   arr.push(now); hits.set(key, arr)
   return false
 }
+// Chatbot (Pinecone Assistant). Small caps and a per-IP limit keep it cheap and hard to abuse.
+const chatHits = new Map()
+app.post('/api/chat', async (req, res) => {
+  const ip = req.headers['x-forwarded-for']?.toString().split(',')[0].trim() || req.ip || 'unknown'
+  const now = Date.now(); const hits = (chatHits.get(ip) || []).filter((t) => now - t < 10 * 60 * 1000)
+  if (hits.length >= 20) return res.status(429).json({ error: 'rate_limited', message: 'You have asked a lot of questions. Please wait a few minutes and try again.' })
+  const messages = cleanMessages(req.body?.messages)
+  if (!messages) return res.status(400).json({ error: 'bad_request', message: 'Please type a question first.' })
+  hits.push(now); chatHits.set(ip, hits)
+  try { res.json(await chatReply(messages)) } catch (err) { res.status(err.status || 500).json({ error: err.code || 'failed', message: err.message || 'Unexpected error' }) }
+})
+
 app.post('/api/email-report', async (req, res) => {
   try {
     const { email, report, website, consent } = req.body ?? {}

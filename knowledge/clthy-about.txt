@@ -1,0 +1,35 @@
+CLTH.Y: about the site (knowledge for the help assistant)
+
+WHAT CLTH.Y IS
+CLTH.Y is a website that finds your personal colour season from photos of you, then suggests outfits in your colours. It uses the Korean 12-season personal colour method.
+
+THE 12 SEASONS
+Spring: Light Spring, True Spring, Bright Spring.
+Summer: Light Summer, True Summer, Soft Summer.
+Autumn: Soft Autumn, True Autumn, Dark Autumn.
+Winter: True Winter, Dark Winter, Bright Winter.
+A season describes which colours make your skin look clear and healthy. Warm seasons (Spring, Autumn) suit golden or yellow-based colours. Cool seasons (Summer, Winter) suit blue-based colours. Light, soft, bright and dark describe how deep, muted or vivid the colours are.
+
+HOW THE ANALYSIS WORKS
+1. You upload or take four photos: front face, left side, right side and a full body photo. Use natural daylight, no filters and no heavy makeup.
+2. The site measures your skin tone from the face photos, and reads your eye and hair colour.
+3. It combines several clues about your undertone (skin, eyes, hair and optional self-checks like vein colour and how you react to sun) and works out your depth, contrast and how bright or soft your colouring is.
+4. That gives one of the 12 seasons. The same photos give the same season each time.
+
+WHAT YOU GET IN THE REPORT
+Your season, six power colours (colours that suit you best), six colours to avoid, a makeup and hair palette (lips, blush, eyes, hair), and a plain-words explanation of how your season was worked out.
+
+OUTFITS AND SHOPPING
+After the report you choose an occasion, a budget and the stores you like. The site suggests complete looks in your power colours. Each item links straight to the product page, and the site checks that the item is in stock. Verified stores are Myntra and Tata CLiQ. Prices are in Indian rupees.
+
+TRY-ON
+You can see a look on your own photo. The result is an AI picture, so treat it as a guide to colour and style, not an exact fit.
+
+EMAIL
+You can ask for a confirmation email with your season. Email delivery depends on the site owner's email setup, so it may be delayed.
+
+PRIVACY AND LIMITS
+Your photos are sent to an AI service to be analysed. Colours come from your photos and are a guide, not a guarantee. Lighting and camera settings can shift results, so use clear daylight photos. The site is not medical or dermatology advice.
+
+TIPS FOR BETTER RESULTS
+Face a window in daylight. Remove glasses and filters. Keep hair off your face. Use all four photos.

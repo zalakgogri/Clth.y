@@ -15,21 +15,37 @@ upsert OPENROUTER_API_KEY "$KEY"
 echo "OpenRouter key works and is saved."
 
 echo
-echo "2) Gmail address that will send the emails:"
-read -r GM
-echo "3) Create an app password at https://myaccount.google.com/apppasswords, then paste it here (hidden):"
+echo "2) Brevo SMTP login (shown on Brevo > SMTP & API > SMTP, looks like abc123@smtp-brevo.com):"
+read -r SU
+echo "3) Brevo SMTP key (hidden):"
 read -rs PW; echo
 PW="$(printf '%s' "$PW" | tr -d '[:space:]')"
-if [ -z "$GM" ] || [ -z "$PW" ]; then echo "Email settings skipped (empty). Run again to set them."; exit 0; fi
-upsert SMTP_USER "$GM"
+echo "4) Your verified sender email in Brevo (the From address):"
+read -r FR
+if [ -z "$SU" ] || [ -z "$PW" ] || [ -z "$FR" ]; then echo "Email settings skipped (empty). Run again to set them."; exit 0; fi
+upsert SMTP_HOST "smtp-relay.brevo.com"
+upsert SMTP_PORT "587"
+upsert SMTP_USER "$SU"
 upsert SMTP_PASS "$PW"
-upsert SMTP_FROM "\"CLTH.Y <$GM>\""
+upsert SMTP_FROM "\"CLTH.Y <$FR>\""
 upsert NOTIFY_EMAIL "zalak_gogri@forge27.mesaschool.co"
 upsert SITE_URL "https://clthy.vercel.app"
 echo "Email settings saved."
 
 echo
-echo "4) (Optional) Supabase: keep a list of visitors who ask for a report."
+echo "5) (Optional) Pinecone chatbot. Pinecone console > API keys. Paste the key (hidden), or press Enter to skip:"
+read -rs PK; echo
+PK="$(printf '%s' "$PK" | tr -d '[:space:]')"
+if [ -n "$PK" ]; then
+  upsert PINECONE_API_KEY "$PK"
+  echo "Name of your Pinecone assistant (press Enter for truereligion):"
+  read -r AN
+  upsert PINECONE_ASSISTANT_NAME "${AN:-truereligion}"
+  echo "Pinecone saved."
+fi
+
+echo
+echo "6) (Optional) Supabase: keep a list of visitors who ask for a report."
 echo "   Dashboard -> Project Settings -> API -> copy the service_role key (secret). Paste here, or press Enter to skip (hidden):"
 read -rs SB; echo
 SB="$(printf '%s' "$SB" | tr -d '[:space:]')"
