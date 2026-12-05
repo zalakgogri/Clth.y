@@ -44,5 +44,7 @@ export async function chatReply(messages) {
   const reply = String(data?.message?.content || '').trim()
   if (!reply) throw Object.assign(new Error('The assistant sent an empty answer. Please rephrase and try again.'), { status: 502, code: 'chat_empty' })
   const sources = [...new Set((data.citations || []).flatMap((c) => (c.references || []).map((r) => r?.file?.name)).filter(Boolean))].slice(0, 3)
+  // Document-only mode: an answer with no citation did not come from the uploaded file, so it is never shown.
+  if (!sources.length) return { reply: 'I can only answer from the Estée Lauder document, and I could not find that in it. Try asking about the company\u2019s history, its founder, its brands or how it grew.', sources: [] }
   return { reply, sources }
 }

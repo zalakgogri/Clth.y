@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { MessageCircle, X, Send, Loader2 } from 'lucide-react'
 
-const STARTERS = ['What is a colour season?', 'How does the analysis work?', 'Which stores do you use?']
+const STARTERS = ['Who founded Estée Lauder?', 'Which brands does the company own?', 'How did the company grow?']
 
 // Floating help chat. Shows only when the server has the Pinecone assistant configured.
 export default function ChatWidget() {
@@ -40,13 +40,13 @@ export default function ChatWidget() {
       {open && (
         <div role="dialog" aria-label="CLTH.Y assistant" className="w-[min(92vw,380px)] h-[min(70vh,540px)] bg-white hairline rounded-3xl shadow-2xl flex flex-col overflow-hidden">
           <div className="bg-wine text-cream px-5 py-4 flex items-center justify-between">
-            <div><p className="font-semibold leading-tight">Ask CLTH.Y</p><p className="text-xs text-cream/70">Colour seasons, the method, how the site works</p></div>
+            <div><p className="font-semibold leading-tight">Ask CLTH.Y</p><p className="text-xs text-cream/70">Answers come only from the Estée Lauder document</p></div>
             <button type="button" onClick={() => setOpen(false)} aria-label="Close chat" className="p-1 rounded-full hover:bg-white/10"><X size={18} /></button>
           </div>
           <div className="flex-1 overflow-y-auto px-4 py-4 space-y-3 bg-cream/40" aria-live="polite">
             {msgs.length === 0 && (
               <div>
-                <p className="text-sm text-bronze">Hi! I can answer questions about colour seasons and how CLTH.Y works. Try one:</p>
+                <p className="text-sm text-bronze">Hi! I answer questions using the Estée Lauder document only. Try one:</p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {STARTERS.map((s) => <button key={s} type="button" onClick={() => ask(s)} className="text-xs border border-subtle-border bg-white rounded-full px-3 py-1.5 text-wine hover:border-wine">{s}</button>)}
                 </div>
