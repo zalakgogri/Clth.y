@@ -1,14 +1,14 @@
-// One-time: uploads knowledge/clthy-about.txt to your Pinecone Assistant so the chatbot can answer from it.
+// One-time: uploads knowledge/clthy-faq.pdf to your Pinecone Assistant so the chatbot can answer from it.
 // Run: node upload-knowledge.mjs   (reads PINECONE_API_KEY and PINECONE_ASSISTANT_NAME from .env)
 import fs from 'node:fs'
 try { process.loadEnvFile(new URL('./.env', import.meta.url)) } catch {}
 const key = process.env.PINECONE_API_KEY
 if (!key) { console.error('PINECONE_API_KEY is not set in .env. Run ./setup-secrets.sh first.'); process.exit(1) }
-const name = process.env.PINECONE_ASSISTANT_NAME || 'truereligion'
+const name = process.env.PINECONE_ASSISTANT_NAME || 'clthy'
 const host = (process.env.PINECONE_ASSISTANT_HOST || 'prod-1-data.ke.pinecone.io').replace(/^https?:\/\//, '').replace(/\/+$/, '')
-const file = new URL('./knowledge/clthy-about.txt', import.meta.url)
+const file = new URL('./knowledge/clthy-faq.pdf', import.meta.url)
 const form = new FormData()
-form.append('file', new Blob([fs.readFileSync(file)], { type: 'text/plain' }), 'clthy-about.txt')
+form.append('file', new Blob([fs.readFileSync(file)], { type: 'application/pdf' }), 'clthy-faq.pdf')
 const res = await fetch(`https://${host}/assistant/files/${encodeURIComponent(name)}`, {
   method: 'POST', headers: { 'Api-Key': key, 'X-Pinecone-Api-Version': process.env.PINECONE_API_VERSION || '2025-04' }, body: form,
 })

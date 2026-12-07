@@ -38,9 +38,9 @@ read -rs PK; echo
 PK="$(printf '%s' "$PK" | tr -d '[:space:]')"
 if [ -n "$PK" ]; then
   upsert PINECONE_API_KEY "$PK"
-  echo "Name of your Pinecone assistant (press Enter for truereligion):"
+  echo "Name of your Pinecone assistant (press Enter for clthy):"
   read -r AN
-  upsert PINECONE_ASSISTANT_NAME "${AN:-truereligion}"
+  upsert PINECONE_ASSISTANT_NAME "${AN:-clthy}"
   echo "Pinecone saved."
 fi
 

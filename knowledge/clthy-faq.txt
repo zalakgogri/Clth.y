@@ -1,0 +1,76 @@
+CLTH.Y: frequently asked questions (website help file for the chatbot)
+
+Q: What is CLTH.Y?
+A: CLTH.Y is a personal colour and styling website. You upload photos of yourself, it works out your personal colour season using the Korean 12-season method, and then it suggests outfits in the colours that suit you.
+
+Q: What is a colour season?
+A: A colour season is a group of colours that make your skin look clear and healthy. There are 12 seasons: Light Spring, True Spring, Bright Spring, Light Summer, True Summer, Soft Summer, Soft Autumn, True Autumn, Dark Autumn, True Winter, Dark Winter and Bright Winter.
+
+Q: What is the Korean 12-season method?
+A: It is a way of finding your colours that splits the four classic seasons into three types each. The extra detail (light, true, bright, soft, dark) describes how deep, muted or vivid your colouring is, so the result is more precise than a simple warm or cool answer.
+
+Q: How does CLTH.Y find my season?
+A: It measures your skin tone from your face photos and reads your eye and hair colour. It combines these clues with your undertone, depth, contrast and how bright or soft your colouring is, and that points to one of the 12 seasons.
+
+Q: Which photos do I need?
+A: Four photos: a front face photo, a left side photo, a right side photo and a full body photo. You can upload them or take them with your camera on the intake page.
+
+Q: How do I take good photos?
+A: Face a window in natural daylight. Take off glasses, avoid filters and heavy makeup, and keep your hair off your face. Good light matters a lot for accurate colours.
+
+Q: What do I get in my report?
+A: Your season, six power colours that suit you best, six colours to avoid, a makeup and hair palette (lips, blush, eyes and hair) and a plain-words explanation of how your season was worked out.
+
+Q: What are power colours?
+A: Power colours are the six shades from your season that look best on you. Wearing them near your face makes your skin look brighter and more even.
+
+Q: What are the colours to avoid?
+A: These are six shades that tend to wash you out or clash with your colouring. You can still wear them lower down, away from your face, but they are not your best choice.
+
+Q: Does it suggest makeup and hair colours?
+A: Yes. The report includes shades for lips, blush, eyeshadow and hair colour that match your season.
+
+Q: Will I get the same result every time?
+A: Yes, if you use the same photos. The result comes from measurements of your photos, so it should not change randomly. Different lighting or a different camera can shift the measurements, so use clear daylight photos.
+
+Q: How accurate is it?
+A: Your colours come from your photos and are a guide, not a guarantee. For the best result use all four photos in natural light.
+
+Q: Does it work for every skin tone?
+A: Yes. The method covers light to deep skin tones and warm, cool and neutral undertones.
+
+Q: What information does the intake ask for?
+A: Besides your photos, it asks for details such as your height, weight, ethnicity and the occasion you are dressing for, so the outfit suggestions fit you.
+
+Q: How does it choose outfits?
+A: After your report you pick an occasion, a budget and the stores you like. CLTH.Y then suggests complete looks in your power colours, within your budget.
+
+Q: Can I choose any occasion?
+A: Yes. You can pick a common occasion or choose Other and describe your own.
+
+Q: Which stores does it use?
+A: The verified stores are Myntra and Tata CLiQ. Prices are shown in Indian rupees.
+
+Q: Do the outfit links go straight to the product?
+A: Yes. Each item links to its exact product page, not a search page or the store home page. The site checks that the item is available before suggesting it.
+
+Q: Can I buy clothes on CLTH.Y?
+A: No. CLTH.Y has no checkout. You buy on the store's own website after clicking the product link.
+
+Q: What if an item is out of stock?
+A: CLTH.Y checks stock when it builds your looks. If an item sells out, it can swap in an alternative.
+
+Q: What is the try-on?
+A: Try-on shows a look on your own photo. It is an AI picture, so use it as a guide to colour and style, not an exact fit.
+
+Q: Can I get my report by email?
+A: You can ask for a confirmation email with your season. Email delivery depends on the site owner's email setup, so it can be delayed.
+
+Q: What happens to my photos?
+A: Your photos are sent to an AI service to be analysed. Please only upload photos you are comfortable sharing.
+
+Q: Can I do the analysis again?
+A: Yes. You can restart from the intake page and upload new photos.
+
+Q: Is this medical or skin advice?
+A: No. CLTH.Y is for colour and style guidance only, not medical or dermatology advice.

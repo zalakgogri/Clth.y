@@ -1,6 +1,6 @@
 // Chatbot backed by a Pinecone Assistant. The API key stays on the server; the browser only talks to /api/chat.
 const HOST = () => (process.env.PINECONE_ASSISTANT_HOST || 'prod-1-data.ke.pinecone.io').replace(/^https?:\/\//, '').replace(/\/+$/, '')
-const NAME = () => process.env.PINECONE_ASSISTANT_NAME || 'truereligion'
+const NAME = () => process.env.PINECONE_ASSISTANT_NAME || 'clthy'
 
 export const chatConfigured = () => !!process.env.PINECONE_API_KEY
 
@@ -44,7 +44,7 @@ export async function chatReply(messages) {
   const reply = String(data?.message?.content || '').trim()
   if (!reply) throw Object.assign(new Error('The assistant sent an empty answer. Please rephrase and try again.'), { status: 502, code: 'chat_empty' })
   const sources = [...new Set((data.citations || []).flatMap((c) => (c.references || []).map((r) => r?.file?.name)).filter(Boolean))].slice(0, 3)
-  // Document-only mode: an answer with no citation did not come from the uploaded file, so it is never shown.
-  if (!sources.length) return { reply: 'I can only answer from the Estée Lauder document, and I could not find that in it. Try asking about the company\u2019s history, its founder, its brands or how it grew.', sources: [] }
+  // Help-file-only mode: an answer with no citation did not come from the uploaded FAQ, so it is never shown.
+  if (!sources.length) return { reply: 'I can only answer questions about CLTH.Y, and I could not find that in my help file. Try asking about colour seasons, the photos you need, the report, outfits or try-on.', sources: [] }
   return { reply, sources }
 }
