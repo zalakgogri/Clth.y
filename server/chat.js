@@ -17,6 +17,33 @@ export function cleanMessages(input) {
   return msgs
 }
 
+// Greetings get a fixed greeting back and never reach Pinecone. Checked on the whole message only,
+// so "hi, which photos do I need?" still goes to the assistant.
+const GREETINGS = [
+  [/^h+i+( there)?$|^hiya$|^hii+$/, 'Hi!'],
+  [/^h+e+l+o+w?( there)?$|^helo+$|^hallo$/, 'Hello!'],
+  [/^h+e+y+( there)?$|^heya$|^hay$/, 'Hey!'],
+  [/^yo+$/, 'Hey!'],
+  [/^hola$/, 'Hola!'],
+  [/^namaste$|^namaskar$|^namaskaram$/, 'Namaste!'],
+  [/^howdy$/, 'Howdy!'],
+  [/^greetings$/, 'Greetings!'],
+  [/^good (morning|afternoon|evening)( to you)?$/, (m) => `Good ${m[1]}!`],
+  [/^gm$/, 'Good morning!'],
+  [/^good night$|^gn$/, 'Good night!'],
+  [/^(wa+s+u+p+|whaz+up|whats ?up|wazz?up|sup)$|^how (are|r) (you|u)( doing| today)?$|^hows it going$|^how do you do$/, 'Good, and you?'],
+  [/^(bye|bye bye|goodbye|good bye|see you|see ya|cya)( later| soon)?$/, 'Goodbye!'],
+]
+export function smallTalk(text) {
+  const t = String(text || '').toLowerCase().replace(/['\u2019]/g, '').replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim()
+  if (!t) return null
+  for (const [re, reply] of GREETINGS) {
+    const m = t.match(re)
+    if (m) return typeof reply === 'function' ? reply(m) : reply
+  }
+  return null
+}
+
 export async function chatReply(messages) {
   if (!chatConfigured()) throw Object.assign(new Error('The chat assistant is not set up yet.'), { status: 503, code: 'chat_not_configured' })
   const ctl = new AbortController()

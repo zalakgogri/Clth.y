@@ -9,7 +9,7 @@ try { process.loadEnvFile(new URL('../.env', import.meta.url)) } catch { /* no .
 const { tryOn } = await import('./tryon.js')
 const { sendReportEmail, mailConfigured } = await import('./mail.js')
 const { leadsConfigured } = await import('./leads.js')
-const { chatReply, cleanMessages, chatConfigured } = await import('./chat.js')
+const { chatReply, cleanMessages, chatConfigured, smallTalk } = await import('./chat.js')
 const { analyzePhotos, generateOutfits, hasCredentials, MODEL, AiError, checkPage } = await import('./ai.js')
 
 const app = express()
@@ -70,6 +70,8 @@ app.post('/api/chat', async (req, res) => {
   if (hits.length >= 20) return res.status(429).json({ error: 'rate_limited', message: 'You have asked a lot of questions. Please wait a few minutes and try again.' })
   const messages = cleanMessages(req.body?.messages)
   if (!messages) return res.status(400).json({ error: 'bad_request', message: 'Please type a question first.' })
+  const hi = smallTalk(messages[messages.length - 1].content)
+  if (hi) return res.json({ reply: hi, sources: [] })
   hits.push(now); chatHits.set(ip, hits)
   try { res.json(await chatReply(messages)) } catch (err) { res.status(err.status || 500).json({ error: err.code || 'failed', message: err.message || 'Unexpected error' }) }
 })
