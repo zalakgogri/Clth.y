@@ -32,6 +32,8 @@ const GREETINGS = [
   [/^gm$/, 'Good morning!'],
   [/^good night$|^gn$/, 'Good night!'],
   [/^(wa+s+u+p+|whaz+up|whats ?up|wazz?up|sup)$|^how (are|r) (you|u)( doing| today)?$|^hows it going$|^how do you do$/, 'Good, and you?'],
+  // Answers to "wassup" / "how are you": nudge the visitor to ask something.
+  [/^((i am|im|i m|am|doing|im doing|i am doing|all|pretty|very|really|so|just) )*(good|great|fine|well|awesome|amazing|excellent|fantastic|nice|wonderful|super)( thanks| thank you| too| and you| and u)?$|^not bad$/, 'Ask questions'],
   [/^(bye|bye bye|goodbye|good bye|see you|see ya|cya)( later| soon)?$/, 'Goodbye!'],
 ]
 export function smallTalk(text) {
